@@ -1,0 +1,135 @@
+<Window x:Class="PowerManagement.Host.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="电源管理 - 主机端" Height="500" Width="700"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+    
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="⚡" FontSize="32" VerticalAlignment="Center"/>
+            <TextBlock Text="电源管理系统" FontSize="24" FontWeight="Bold" 
+                       VerticalAlignment="Center" Margin="8,0,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Margin="0,0,8,0" Padding="16" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="当前电源计划" FontSize="12" Opacity="0.6"/>
+                    <TextBlock Text="{Binding CurrentPowerPlan}" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Margin="8,0,8,0" Padding="16" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="系统状态" FontSize="12" Opacity="0.6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="{Binding StatusIcon}" FontSize="20"/>
+                        <TextBlock Text="{Binding SystemStatus}" FontSize="20" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Margin="8,0,8,0" Padding="16" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="本机状态" FontSize="12" Opacity="0.6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Border CornerRadius="4" Padding="8,4" 
+                                Background="{Binding LocalStatus, Converter={StaticResource ActiveStatusColorConverter}}">
+                            <TextBlock Text="{Binding LocalStatus}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                        </Border>
+                        <TextBlock Text="{Binding LocalIdleTime}" FontSize="12" Opacity="0.6" 
+                                   VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Margin="8,0,0,0" Padding="16" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="已连接分机" FontSize="12" Opacity="0.6"/>
+                    <TextBlock Text="{Binding ConnectedClientCount}" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Margin="0,0,0,16" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="4">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#F5F5F5" Padding="16,8" CornerRadius="4,4,0,0">
+                    <TextBlock Text="已连接的分机" FontSize="16" FontWeight="SemiBold"/>
+                </Border>
+
+                <ListBox Grid.Row="1" ItemsSource="{Binding ConnectedClients}"
+                         HorizontalContentAlignment="Stretch"
+                         BorderThickness="0"
+                         Background="Transparent"
+                         Margin="8">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="4" Padding="12" BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="4">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="💻" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding MachineName}" FontWeight="SemiBold" FontSize="14"/>
+                                        <TextBlock FontSize="12" Opacity="0.6">
+                                            <Run Text="最后心跳: "/>
+                                            <Run Text="{Binding LastHeartbeat, StringFormat='HH:mm:ss'}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border CornerRadius="4" Padding="8,4"
+                                                Background="{Binding IsActive, Converter={StaticResource ActiveBackgroundConverter}}">
+                                            <TextBlock Text="{Binding IsActive, Converter={StaticResource ClientActiveTextConverter}}"
+                                                       FontSize="12" FontWeight="Medium" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Grid.Row="1" Text="暂无连接的分机" 
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="16" Opacity="0.6"
+                           Visibility="{Binding ConnectedClientCount, Converter={StaticResource ZeroToVisibleConverter}}"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="⚙ 设置" Click="BtnSettings_Click"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Margin="0,0,8,0" Padding="16,8"/>
+            <Button Content="▶ 启动服务" Command="{Binding StartCommand}"
+                    Margin="0,0,8,0" Padding="16,8"/>
+            <Button Content="⏹ 停止服务" Command="{Binding StopCommand}"
+                    Padding="16,8"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,17 @@
+<Application x:Class="PowerManagement.Host.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:PowerManagement.Host.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:ActiveColorConverter x:Key="ActiveColorConverter"/>
+            <converters:ActiveTextConverter x:Key="ActiveTextConverter"/>
+            <converters:ActiveBackgroundConverter x:Key="ActiveBackgroundConverter"/>
+            <converters:ClientActiveTextConverter x:Key="ClientActiveTextConverter"/>
+            <converters:ZeroToVisibleConverter x:Key="ZeroToVisibleConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
